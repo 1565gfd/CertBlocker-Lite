@@ -4,8 +4,7 @@
 администратора. Одно окно: блокировка сертификата из файла, список заблокированных,
 разблокировка. Запись в `CurrentUser\Disallowed`; UAC и доступ к Настройкам не нужны.
 
-## English description
-
+## Description
 CertBlocker-Lite is a minimal, non-administrator version of [CertBlocker](https://github.com/1565gfd/CertBlocker). It provides a simple interface to block a certificate from a file, view blocked certificates, and unblock them. Changes are made in the `CurrentUser\\Disallowed` store; administrator privileges and UAC elevation are not required.
 
 
