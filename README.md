@@ -49,6 +49,29 @@ SHA-256 релиза **v1.0.1**:
 - [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — для текущего пользователя, без прав администратора.
 - [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — минимальная версия без прав администратора.
 
+## English
+
+A minimal version of CertBlocker without administrator rights. One window: block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`), view blocked certificates and unblock them. Writes to `CurrentUser\Disallowed`.
+
+### Requirements
+
+- Windows 7–11.
+- .NET Framework 4.x (included in Windows).
+
+### Build
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+### Disclaimer
+
+This software is provided "as is", without warranty. Use it at your own risk and only on devices you own or are authorized to manage. To the extent permitted by law, the author is not liable for users' actions or any resulting damage.
+
+### Отказ от ответственности
+
+Программа предоставляется «как есть», без гарантий. Используйте её на свой риск и только на устройствах, которыми вы владеете или которые вам разрешено администрировать. В пределах, допускаемых законом, автор не несёт ответственности за действия пользователей и возможный ущерб.
+
 ## Лицензия
 
 [MIT](LICENSE)
