@@ -7,8 +7,11 @@
 ![admin](https://img.shields.io/badge/admin-not%20required-2ECC71)
 ![license](https://img.shields.io/badge/license-MIT-2ECC71)
 
+> **Версия RU/EN.** Это модификация оригинального [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) v1.0.1 (коммит `e1ebf16`): добавлено переключение языка интерфейса между русским и английским. Работа с сертификатами не менялась.
+
 ## Возможности
 
+- Интерфейс на русском и английском с переключением без перезапуска.
 - Блокировка сертификата из файла (`.cer`, `.crt`, `.der`, `.pem`).
 - Просмотр списка заблокированных сертификатов и их разблокировка.
 
@@ -25,6 +28,14 @@
 powershell -ExecutionPolicy Bypass -File .\\build.ps1
 ```
 
+## Язык интерфейса
+
+- При запуске язык выбирается по языку интерфейса Windows: русский — для русской системы, английский — для остальных.
+- Переключить язык можно в любой момент в списке «Русский / English» справа от кнопок в верхней части окна.
+- Язык можно задать параметром запуска: `CertBlockerLite.exe --lang=en` или `CertBlockerLite.exe --lang=ru` (например, в свойствах ярлыка).
+- Выбор не сохраняется между запусками: программа не записывает настройки ни в реестр, ни в файлы.
+- Системный диалог выбора файла и тексты ошибок Windows отображаются на языке системы.
+
 ## Проверка целостности
 
 Чтобы вычислить SHA-256 хеш файла, выполните:
@@ -33,11 +44,7 @@ powershell -ExecutionPolicy Bypass -File .\\build.ps1
 Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
 ```
 
-SHA-256 релиза **v1.0.1**:
-
-```
-8838EF8D037DE8232F7A0526877323A24C640C207644FC191B814FB3A981A2C8
-```
+Хеш, опубликованный в оригинальном репозитории, относится к официальному релизу **v1.0.1** и с этой модифицированной сборкой не совпадает.
 
 ## Примечания
 
@@ -66,8 +73,11 @@ SHA-256 релиза **v1.0.1**:
 
 A minimal edition of [CertBlocker](https://github.com/1565gfd/CertBlocker) that does not require administrator privileges. It provides a simple window for blocking a certificate from a file, viewing the list of blocked certificates, and unblocking them. Changes are made in the `CurrentUser\\Disallowed` store; UAC elevation is not required.
 
+> **RU/EN edition.** This is a modification of the original [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) v1.0.1 (commit `e1ebf16`) that adds switching of the interface language between Russian and English. Certificate handling is unchanged.
+
 ## Features
 
+- Russian and English interface, switchable without a restart.
 - Block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`).
 - View the list of blocked certificates and unblock them.
 
@@ -84,6 +94,14 @@ Run the following command in PowerShell from the project root directory:
 powershell -ExecutionPolicy Bypass -File .\\build.ps1
 ```
 
+## Interface language
+
+- At startup the language follows the Windows display language: Russian on a Russian system, English otherwise.
+- The language can be switched at any time with the "Русский / English" list to the right of the buttons at the top of the window.
+- The language can also be set with a launch parameter: `CertBlockerLite.exe --lang=en` or `CertBlockerLite.exe --lang=ru` (for example, in a shortcut's properties).
+- The choice is not remembered between launches: the application writes no settings to the registry or to files.
+- The system file picker and Windows error messages appear in the system language.
+
 ## Integrity verification
 
 To calculate the file's SHA-256 hash, run:
@@ -92,11 +110,7 @@ To calculate the file's SHA-256 hash, run:
 Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
 ```
 
-SHA-256 for release **v1.0.1**:
-
-```
-8838EF8D037DE8232F7A0526877323A24C640C207644FC191B814FB3A981A2C8
-```
+The hash published in the original repository refers to the official **v1.0.1** release and does not match this modified build.
 
 ## Notes
 
