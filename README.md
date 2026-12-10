@@ -37,7 +37,6 @@
 powershell -ExecutionPolicy Bypass -File .\\build.ps1
 ```
 
-- Язык можно задать параметром запуска: `CertBlockerLite.exe --lang=en` или `CertBlockerLite.exe --lang=ru` (например, в свойствах ярлыка).
 - Выбор не сохраняется между запусками: программа не записывает настройки ни в реестр, ни в файлы.
 - Системный диалог выбора файла и тексты ошибок Windows отображаются на языке системы.
 
@@ -67,5 +66,70 @@ Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
 Программа предоставляется «как есть», без каких-либо явных или подразумеваемых гарантий. Автор не несёт ответственности за действия пользователей при работе с программой, включая её ненадлежащее использование, изменение настроек доверия к сертификатам, перебои в работе служб, проблемы безопасности, потерю данных и любые другие последствия — в максимально допустимой применимым законодательством степени. Пользователь самостоятельно отвечает за понимание принципов работы программы и наличие полномочий на её использование в соответствующих системах. Ничто в этом отказе от ответственности не исключает и не ограничивает ответственность в случаях, когда такое исключение или ограничение запрещено применимым законодательством.
 
 ## Лицензия
+
+[MIT](LICENSE)
+
+---
+
+## English translation
+
+A minimal edition of [CertBlocker](https://github.com/1565gfd/CertBlocker) that does not require administrator privileges. It provides a simple window for blocking a certificate from a file, viewing blocked certificates, and unblocking them. Changes are made in the `CurrentUser\\Disallowed` store; UAC elevation is not required.
+
+## Features
+
+- Block certificates from files (`.cer`, `.crt`, `.der`, `.pem`).
+- View the list of blocked certificates and unblock them.
+
+## Instructions
+
+1. **Launch.** Download the package from Releases and open `CertBlockerLite.exe`. Administrator privileges are not required.
+2. **Block.** Choose the block-from-file option, select a `.cer`, `.crt`, `.der`, or `.pem` file, review the certificate, and confirm.
+3. **View.** Open the blocked certificates list and find the required entry.
+4. **Unblock.** Select the entry and choose the unblock action.
+5. **Scope.** The certificate is added to `CurrentUser\\Disallowed`; the change applies only to the current Windows user. Lite is the minimal edition with basic blocking and unblocking features.
+
+**Important:** Check a certificate before blocking it. An unknown entry may affect access to websites and applications. Some programs use their own certificate stores.
+
+**Troubleshooting:** Check the file format and integrity, restart the target application, and make sure it uses the Windows certificate store.
+
+## Requirements
+
+- Windows 7–11.
+- .NET Framework 4.x (included with Windows).
+
+## Build
+
+Run this command in PowerShell from the project root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\\build.ps1
+```
+
+## Integrity check
+
+To calculate the file's SHA-256 hash, run:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
+```
+
+The hash published in the original repository belongs to the official **v1.0.1** release and does not match this modified build.
+
+## Notes
+
+- The application is not signed with a developer certificate. Windows SmartScreen may display a warning on first launch.
+- Execution of `.exe` files must be allowed by the system. If AppLocker or Software Restriction Policies (SRP) are enforced, launching third-party applications may be blocked.
+
+## Other editions
+
+- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required.
+- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition; administrator privileges are not required.
+- [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — minimal edition without administrator privileges.
+
+## Disclaimer
+
+This software is provided "as is", without express or implied warranties. To the maximum extent permitted by applicable law, the author is not responsible for improper use, changes to certificate trust settings, service interruptions, security issues, data loss, or other consequences resulting from use of the software. Users are responsible for understanding how the software works and ensuring they have the authority to use it on the relevant systems. Nothing in this disclaimer excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
+
+## License
 
 [MIT](LICENSE)
