@@ -15,6 +15,45 @@
 - Блокировка сертификата из файла (`.cer`, `.crt`, `.der`, `.pem`).
 - Просмотр списка заблокированных сертификатов и их разблокировка.
 
+## Подробная инструкция по использованию
+
+### 1. Подготовка и запуск
+1. Скачайте сборку из раздела Releases этого репозитория.
+2. Если для релиза опубликован SHA-256, сравните его с хешем скачанного файла.
+3. Запустите `CertBlockerLite.exe`. Права администратора и подтверждение UAC не требуются.
+
+### 2. Блокировка сертификата
+1. Подготовьте файл сертификата в формате `.cer`, `.crt`, `.der` или `.pem`.
+2. В окне программы выберите действие блокировки сертификата из файла.
+3. Укажите файл и проверьте, что выбрали нужный сертификат.
+4. Подтвердите операцию.
+5. Сертификат будет добавлен в `CurrentUser\Disallowed` и станет недоверенным для текущего пользователя Windows.
+
+### 3. Просмотр заблокированных сертификатов
+Откройте список заблокированных сертификатов. Перед любыми действиями внимательно проверьте запись и её отпечаток (thumbprint), если он доступен.
+
+### 4. Разблокировка
+1. Найдите нужный сертификат в списке заблокированных.
+2. Убедитесь, что это именно та запись, которую требуется удалить из списка недоверенных.
+3. Используйте действие разблокировки.
+4. Проверьте результат в обновлённом списке.
+
+### 5. Область действия и ограничения
+- Lite — минимальная версия: она предназначена для блокировки сертификата из файла, просмотра заблокированных сертификатов и их разблокировки.
+- Изменения вносятся только в `CurrentUser\Disallowed`; другие учётные записи Windows не затрагиваются.
+- Программа не требует административных прав.
+- В этой версии нет описанного в полной версии поиска установленных корневых сертификатов и экспорта сертификатов.
+- Приложения, использующие собственное хранилище сертификатов, могут не учитывать системную запись. Firefox может использовать отдельное хранилище.
+
+### 6. Меры предосторожности
+Не блокируйте неизвестные сертификаты и не удаляйте записи без проверки. Блокировка может повлиять на доступ к сайтам и приложениям текущего пользователя. Убедитесь, что у вас есть разрешение управлять сертификатами этой учётной записи.
+
+### 7. Решение проблем
+- **Файл не открывается:** проверьте расширение, формат и целостность сертификата.
+- **Список пуст:** проверьте, что сертификат ранее был добавлен именно для текущего пользователя.
+- **Блокировка не повлияла на приложение:** перезапустите приложение и проверьте, какое хранилище сертификатов оно использует.
+- **EXE не запускается:** проверьте совместимость Windows, .NET Framework 4.x и системные политики AppLocker/SRP.
+
 ## Требования
 
 - Windows 7–11.
@@ -80,6 +119,45 @@ A minimal edition of [CertBlocker](https://github.com/1565gfd/CertBlocker) that 
 - Russian and English interface, switchable without a restart.
 - Block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`).
 - View the list of blocked certificates and unblock them.
+
+## Detailed Usage Guide
+
+### 1. Preparation and launch
+1. Download the build from this repository's Releases page.
+2. If a SHA-256 checksum is published for the release, compare it with the downloaded file.
+3. Run `CertBlockerLite.exe`. Administrator privileges and UAC confirmation are not required.
+
+### 2. Block a certificate
+1. Prepare a certificate file in `.cer`, `.crt`, `.der`, or `.pem` format.
+2. In the application, choose the action for blocking a certificate from a file.
+3. Select the file and verify that it is the intended certificate.
+4. Confirm the operation.
+5. The certificate will be added to `CurrentUser\Disallowed` and marked as untrusted for the current Windows user.
+
+### 3. View blocked certificates
+Open the list of blocked certificates. Before taking action, carefully verify the entry and its thumbprint, if available.
+
+### 4. Unblock a certificate
+1. Locate the intended certificate in the blocked list.
+2. Make sure it is the exact entry you want to remove from the untrusted store.
+3. Use the unblock action.
+4. Check the updated list to verify the result.
+
+### 5. Scope and limitations
+- Lite is the minimal edition. It is intended for blocking a certificate from a file, viewing blocked certificates, and unblocking them.
+- Changes are made only in `CurrentUser\Disallowed`; other Windows accounts are not affected.
+- Administrator privileges are not required.
+- This edition does not include the installed-root-certificate search and certificate export features described for the full edition.
+- Applications using their own certificate stores may not observe the system entry. Firefox may use a separate store.
+
+### 6. Safety precautions
+Do not block unknown certificates or remove entries without checking them. Blocking may affect access to websites and applications for the current user. Make sure you are authorized to manage certificates in this account.
+
+### 7. Troubleshooting
+- **The file cannot be opened:** verify the extension, certificate format, and file integrity.
+- **The list is empty:** check whether the certificate was previously added for the current user.
+- **Blocking has no effect on an application:** restart it and check which certificate store it uses.
+- **The EXE will not start:** check Windows compatibility, .NET Framework 4.x, and AppLocker/SRP execution policies.
 
 ## Requirements
 
