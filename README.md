@@ -82,16 +82,13 @@ A minimal edition of [CertBlocker](https://github.com/1565gfd/CertBlocker) that 
 
 ## Instructions
 
+The application interface is currently displayed in Russian. Follow these steps using the Russian button names shown below.
+
 1. **Launch.** Download the package from Releases and open `CertBlockerLite.exe`. Administrator privileges are not required.
-2. **Block.** Choose the block-from-file option, select a `.cer`, `.crt`, `.der`, or `.pem` file, review the certificate, and confirm.
-3. **View.** Open the blocked certificates list and find the required entry.
-4. **Unblock.** Select the entry and choose the unblock action.
-5. **Scope.** The certificate is added to `CurrentUser\\Disallowed`; the change applies only to the current Windows user. Lite is the minimal edition with basic blocking and unblocking features.
-
-**Important:** Check a certificate before blocking it. An unknown entry may affect access to websites and applications. Some programs use their own certificate stores.
-
-**Troubleshooting:** Check the file format and integrity, restart the target application, and make sure it uses the Windows certificate store.
-
+2. **Find the certificate.** Locate the blocked certificates list in the application window.
+3. **Select a certificate.** Click the certificate you want to unblock and check its name.
+4. **Unblock it.** Click `Разблокировать выбранный`. If a confirmation dialog appears, confirm the action.
+5. **Scope.** The certificate is removed from `CurrentUser\\Disallowed`; the change applies only to the current Windows user. Lite provides the basic blocking and unblocking features.
 ## Requirements
 
 - Windows 7–11.
