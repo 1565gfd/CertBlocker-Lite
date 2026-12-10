@@ -7,11 +7,8 @@
 ![admin](https://img.shields.io/badge/admin-not%20required-2ECC71)
 ![license](https://img.shields.io/badge/license-MIT-2ECC71)
 
-> **Версия RU/EN.** Это модификация оригинального [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) v1.0.1 (коммит `e1ebf16`): добавлено переключение языка интерфейса между русским и английским. Работа с сертификатами не менялась.
-
 ## Возможности
 
-- Интерфейс на русском и английском с переключением без перезапуска.
 - Блокировка сертификата из файла (`.cer`, `.crt`, `.der`, `.pem`).
 - Просмотр списка заблокированных сертификатов и их разблокировка.
 
@@ -39,8 +36,6 @@
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\\build.ps1
 ```
-
-## Язык интерфейса
 
 - При запуске язык выбирается по языку интерфейса Windows: русский — для русской системы, английский — для остальных.
 - Переключить язык можно в любой момент в списке «Русский / English» справа от кнопок в верхней части окна.
@@ -74,86 +69,5 @@ Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
 Программа предоставляется «как есть», без каких-либо явных или подразумеваемых гарантий. Автор не несёт ответственности за действия пользователей при работе с программой, включая её ненадлежащее использование, изменение настроек доверия к сертификатам, перебои в работе служб, проблемы безопасности, потерю данных и любые другие последствия — в максимально допустимой применимым законодательством степени. Пользователь самостоятельно отвечает за понимание принципов работы программы и наличие полномочий на её использование в соответствующих системах. Ничто в этом отказе от ответственности не исключает и не ограничивает ответственность в случаях, когда такое исключение или ограничение запрещено применимым законодательством.
 
 ## Лицензия
-
-[MIT](LICENSE)
-
----
-
-## English version
-
-> **Unofficial English documentation / Неофициальная английская документация.** The English version has not been officially released. / Англоязычная версия ещё не выпущена официально.
-
-
-# CertBlocker-Lite
-
-A minimal edition of [CertBlocker](https://github.com/1565gfd/CertBlocker) that does not require administrator privileges. It provides a simple window for blocking a certificate from a file, viewing the list of blocked certificates, and unblocking them. Changes are made in the `CurrentUser\\Disallowed` store; UAC elevation is not required.
-
-> **RU/EN edition.** This is a modification of the original [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) v1.0.1 (commit `e1ebf16`) that adds switching of the interface language between Russian and English. Certificate handling is unchanged.
-
-## Features
-
-- Russian and English interface, switchable without a restart.
-- Block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`).
-- View the list of blocked certificates and unblock them.
-
-## Usage
-
-1. **Launch.** Download the build from Releases and open `CertBlockerLite.exe`. Administrator privileges are not required.
-2. **Block.** Choose the block-from-file action, select a `.cer`, `.crt`, `.der`, or `.pem` file, verify the certificate, and confirm.
-3. **View.** Open the blocked certificates list and locate the intended entry.
-4. **Unblock.** Select the entry and use the unblock action.
-5. **Scope.** The certificate is added to `CurrentUser\Disallowed`, affecting only the current Windows user. Lite is the minimal edition with basic blocking and unblocking features.
-
-**Safety:** Verify certificates before blocking them. An unknown entry may affect access to websites and applications. Some programs use their own certificate stores.
-
-**Troubleshooting:** Check the file format and integrity, restart the target application, and verify that it uses the Windows certificate store.
-
-## Requirements
-
-- Windows 7–11.
-- .NET Framework 4.x (included with Windows).
-
-## Build
-
-Run the following command in PowerShell from the project root directory:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\\build.ps1
-```
-
-## Interface language
-
-- At startup the language follows the Windows display language: Russian on a Russian system, English otherwise.
-- The language can be switched at any time with the "Русский / English" list to the right of the buttons at the top of the window.
-- The language can also be set with a launch parameter: `CertBlockerLite.exe --lang=en` or `CertBlockerLite.exe --lang=ru` (for example, in a shortcut's properties).
-- The choice is not remembered between launches: the application writes no settings to the registry or to files.
-- The system file picker and Windows error messages appear in the system language.
-
-## Integrity verification
-
-To calculate the file's SHA-256 hash, run:
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
-```
-
-The hash published in the original repository refers to the official **v1.0.1** release and does not match this modified build.
-
-## Notes
-
-- The application is not signed with a developer certificate. Windows SmartScreen may display a warning on first launch.
-- Execution of `.exe` files must be permitted by the system. If AppLocker or Software Restriction Policies (SRP) are enforced, launching third-party applications may be blocked.
-
-## Other editions
-
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required.
-- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition; administrator privileges are not required.
-- [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — minimal edition without administrator privileges.
-
-## Disclaimer
-
-This software is provided **"as is"**, without warranty of any kind, express or implied. The author is not responsible for actions taken by users with this software, including improper use, changes to certificate trust settings, service interruptions, security issues, data loss, or other consequences, to the maximum extent permitted by applicable law. Users are responsible for ensuring that they understand the software's operation and have the authority to use it on the systems concerned. Nothing in this disclaimer excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
-
-## License
 
 [MIT](LICENSE)
