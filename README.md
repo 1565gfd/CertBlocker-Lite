@@ -60,11 +60,10 @@ Get-FileHash -Algorithm SHA256 .\\CertBlockerLite.exe
 - Приложение не подписано сертификатом разработчика. При первом запуске Windows SmartScreen может показать предупреждение.
 - Для запуска необходимо, чтобы в системе было разрешено выполнение файлов `.exe`. Если действуют политики AppLocker или SRP, запуск сторонних программ может быть заблокирован.
 
-## Другие версии
+## Другие редакции
 
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — системная версия; требуются права администратора.
-- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — версия для текущего пользователя; права администратора не требуются.
-- [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — минимальная версия без прав администратора.
+- [CertBlocker](https://github.com/1565gfd/CertBlocker) — системная редакция; для изменения системного хранилища нужны права администратора.
+- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — редакция для текущего пользователя с поиском установленных сертификатов.
 
 ## Отказ от ответственности
 
@@ -124,9 +123,8 @@ The hash published in the original repository belongs to the official **v1.0.1**
 
 ## Other editions
 
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required.
-- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition; administrator privileges are not required.
-- [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — minimal edition without administrator privileges.
+- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required to modify the system store.
+- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition with installed-certificate search.
 
 ## Disclaimer
 
